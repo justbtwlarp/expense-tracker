@@ -28,6 +28,7 @@ func main() {
 			log.Fatal(err)
 		}
 	case "tui":
+		Hi()
 	case "delete":
 		deleteCmd := flag.NewFlagSet("delete", flag.ExitOnError)
 		id := deleteCmd.Int("id", 0, "delete expense")
