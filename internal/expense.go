@@ -6,5 +6,5 @@ type Expense struct {
 	ID          uint64
 	Date        time.Time
 	Description string
-	Amount      uint64
+	Amount      float64
 }

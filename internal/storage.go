@@ -15,15 +15,18 @@ func NewEXPStorage() *EXPStorage {
 	return &EXPStorage{}
 }
 
-func (s *EXPStorage) NewExpense(description string, amount int) error {
+func (s *EXPStorage) NewExpense(description string, amount float64) error {
 	if amount < 0 || amount == 0 {
 		return errors.New("The amount must be greater than zero.")
+	}
+	if description == "" {
+		return errors.New("The description must not be empty.")
 	}
 	exp := Expense{
 		ID:          s.nextID,
 		Date:        time.Now(),
 		Description: description,
-		Amount:      uint64(amount),
+		Amount:      amount,
 	}
 
 	s.nextID++
