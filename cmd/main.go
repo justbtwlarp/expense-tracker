@@ -10,7 +10,10 @@ import (
 )
 
 func main() {
-	storage := internal.NewEXPStorage()
+	storage, err := internal.NewEXPStorage("../data.json")
+	if err != nil {
+		log.Fatal(err)
+	}
 	if len(os.Args) < 2 {
 		fmt.Println("usage: expense-tracker <command> [flag]")
 		os.Exit(1)
@@ -26,21 +29,23 @@ func main() {
 		addCmd.Parse(os.Args[2:])
 		if err := storage.NewExpense(*description, *amount); err != nil {
 			log.Fatal(err)
+			fmt.Println("usage: expense-tracker <command> [flag]")
 		}
 	case "tui":
-		Hi()
+		Hi(storage)
 	case "delete":
 		deleteCmd := flag.NewFlagSet("delete", flag.ExitOnError)
 		id := deleteCmd.Int("id", 0, "delete expense")
 		deleteCmd.Parse(os.Args[2:])
 		if err := storage.DeleteExpense(uint64(*id)); err != nil {
 			log.Fatal(err)
+			fmt.Println("usage: expense-tracker <command> [flag]")
 		}
 	case "list":
 		storage.ShowExpenses()
 	case "summary":
+		fmt.Printf("Total: %.2f\n", storage.Total())
 	default:
+		fmt.Println("hello")
 	}
-
-	storage.ShowExpenses()
 }
