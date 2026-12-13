@@ -46,6 +46,6 @@ func main() {
 	case "summary":
 		fmt.Printf("Total: %.2f\n", storage.Total())
 	default:
-		fmt.Println("hello")
+		fmt.Println("usage: expense-tracker <command> [flag]")
 	}
 }
